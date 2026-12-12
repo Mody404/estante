@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1c1612">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Estante">
+  <title>Estante</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <section id="login" class="screen">
+    <form id="login-form" class="login-card">
+      <p class="eyebrow">Biblioteca de casa</p>
+      <h1>Estante</h1>
+      <p class="lede">Los libros de Audiobookshelf, para leer en el iPhone y el iPad.</p>
+      <label>Servidor
+        <input id="server" name="server" autocomplete="url" value="http://192.168.1.123:13378" required>
+      </label>
+      <label>Usuario
+        <input id="username" name="username" autocomplete="username" required>
+      </label>
+      <label>Contraseña
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p id="login-error" class="error" hidden></p>
+      <button class="primary" type="submit">Entrar</button>
+      <p class="hint">En el iPad, ábrelo en Safari y elige Compartir, Añadir a pantalla de inicio.</p>
+    </form>
+  </section>
+
+  <section id="library" class="screen" hidden>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Estante</p>
+        <h1 id="library-name">Biblioteca</h1>
+      </div>
+      <button id="logout" class="quiet" type="button">Salir</button>
+    </header>
+    <label class="search">
+      <span class="sr">Buscar</span>
+      <input id="search" type="search" placeholder="Buscar título o autor" enterkeyhint="search">
+    </label>
+    <div id="libraries" class="chips"></div>
+    <section id="continue-wrap" hidden>
+      <h2>Sigo leyendo</h2>
+      <div id="continue" class="row"></div>
+    </section>
+    <div class="section-head">
+      <h2 id="grid-title">Recién añadidos</h2>
+      <p id="grid-count"></p>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="status" class="status"></p>
+    <div id="sentinel"></div>
+  </section>
+
+  <section id="reader" class="screen" hidden>
+    <header class="reader-bar top-bar">
+      <button id="close-reader" class="quiet" type="button">Cerrar</button>
+      <p id="reader-title"></p>
+      <button id="open-tools" class="quiet" type="button">Aa</button>
+    </header>
+    <div id="stage">
+      <div id="viewer"></div>
+      <iframe id="pdf-frame" hidden title="PDF"></iframe>
+      <p id="reader-loading">Abriendo el libro…</p>
+    </div>
+    <footer class="reader-bar bottom-bar">
+      <button id="prev-page" type="button">Anterior</button>
+      <p id="progress-label"> </p>
+      <button id="next-page" type="button">Siguiente</button>
+    </footer>
+    <aside id="panel" hidden>
+      <div class="panel-tabs">
+        <button type="button" data-tab="texto" class="on">Texto</button>
+        <button type="button" data-tab="indice">Índice</button>
+        <button type="button" data-tab="buscar">Buscar</button>
+        <button type="button" data-tab="marcas">Marcas</button>
+      </div>
+      <div class="pane" data-pane="texto">
+        <p class="pane-label">Tamaño</p>
+        <div class="row-buttons">
+          <button type="button" id="font-down">A−</button>
+          <button type="button" id="font-up">A+</button>
+        </div>
+        <p class="pane-label">Tema</p>
+        <div class="row-buttons">
+          <button type="button" data-theme="papel">Papel</button>
+          <button type="button" data-theme="noche">Noche</button>
+          <button type="button" data-theme="tinta">Tinta</button>
+        </div>
+        <p class="pane-label">Letra</p>
+        <div class="row-buttons">
+          <button type="button" data-font="serif">Serif</button>
+          <button type="button" data-font="sans">Sans</button>
+        </div>
+        <button type="button" id="highlight" class="block">Subrayar la selección</button>
+        <button type="button" id="mark-read" class="block">Marcar como leído</button>
+      </div>
+      <div class="pane" data-pane="indice" hidden></div>
+      <div class="pane" data-pane="buscar" hidden>
+        <form id="find-form">
+          <input id="find-query" type="search" placeholder="Buscar en el libro">
+          <button class="primary" type="submit">Buscar</button>
+        </form>
+        <div id="find-hits"></div>
+      </div>
+      <div class="pane" data-pane="marcas" hidden>
+        <button type="button" id="add-mark" class="block">Guardar esta página</button>
+        <div id="marks"></div>
+      </div>
+    </aside>
+  </section>
+
+  <script src="/jszip.min.js"></script>
+  <script src="/epub.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

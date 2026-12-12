@@ -1,0 +1,8 @@
+{
+  "appId": "com.mody.estante",
+  "appName": "Estante",
+  "webDir": "static",
+  "ios": {
+    "contentInset": "automatic"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.pyc
+ios/App/build/
+ios/DerivedData/
+*.xcarchive
+.DS_Store

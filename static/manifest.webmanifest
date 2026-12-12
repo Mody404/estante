@@ -1,0 +1,19 @@
+{
+  "name": "Estante",
+  "short_name": "Estante",
+  "description": "Lector de la biblioteca de casa",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#1c1612",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
